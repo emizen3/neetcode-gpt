@@ -8,6 +8,6 @@ class Solution:
         return np.round(ans, 5)
 
     def get_error(self, model_prediction: NDArray[np.float64], ground_truth: NDArray[np.float64]) -> float:
-        ans = np.mean((model_prediction - ground_truth) ** 2)
+        ans = np.mean(np.square(model_prediction - ground_truth))
         return np.round(ans, 5)
         
