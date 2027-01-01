@@ -13,7 +13,6 @@ class Solution:
     def average(self, to_avg: TensorType[float]) -> TensorType[float]:
         # Compute column-wise mean (average across rows)
         # Use torch.mean(tensor, dim=0)
-
         return to_avg.mean(dim=0)
 
     def concatenate(self, cat_one: TensorType[float], cat_two: TensorType[float]) -> TensorType[float]:
@@ -24,4 +23,5 @@ class Solution:
     def get_loss(self, prediction: TensorType[float], target: TensorType[float]) -> TensorType[float]:
         # Compute Mean Squared Error between prediction and target
         # Use torch.nn.functional.mse_loss(prediction, target)
-        return torch.nn.functional.mse_loss(prediction, target)
+        ans = torch.nn.functional.mse_loss(prediction, target)
+        return torch.round(ans, decimals = 4)
